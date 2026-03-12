@@ -32,9 +32,9 @@
             return media;
         }
 
-        static int minore (int[,]M)
+        static float minore (int[,]M)
         {
-            int minoree = 0;
+            float minoree = 0;
             for(int i = 0;i < M.GetLength(0); i++)
             {
                 for (int j = 0; j < M.GetLength(1); j++)
@@ -45,7 +45,57 @@
                     }
                 }
             }
+            return minoree;
         }
+
+        static float massimo(int[,] M)
+        {
+            float massimoo=0;
+            for(int i=0; i < M.GetLength(0);i++)
+            {
+                for(int j=0; j < M.GetLength(1);j++)
+                {
+                    if(M[i, j] > massimoo )
+                    {
+                        massimoo = M[i, j];
+                    }
+                }
+            }
+            return massimoo;
+        }
+        
+        static bool NumeroInterno(int[,] M, int x)
+        {
+            
+            for(int i=0; i< M.GetLength(0);i++)
+            {
+                for(int j=0; j< M.GetLength(1);j++)
+                {
+                    if(x== M[i, j])
+                    {
+                        return true;
+                    }
+                }
+
+            }
+
+            return false;
+            
+            
+            
+        }
+
+        static int[,] MatriceRestituita(int[,] M)
+        {
+            int[,] M2 = new int[M.GetLength(0), M.GetLength(1)];
+            for (int i = 0; i < M.GetLength(0); i++)
+            {
+                for(int j = 0; j < M.GetLength(1);j++)
+                {
+                    M[i, j] = M2[i, j];
+                }
+            }
+            return M2;
 
         static void Main(string[] args)
         {
@@ -54,9 +104,27 @@
             Console.WriteLine("La somma è " + stampasomma);
             float stampamedia=media(M);
             Console.WriteLine("La media è " + stampamedia);
+            float stampaminore=minore(M);
+            Console.WriteLine("Il minore è " + stampaminore);
+            float stampamaggiore=massimo(M);
+            Console.WriteLine("Il massimo è " + stampamaggiore);
+            Console.WriteLine("Dimmi il numero che vuoi sapere se sta all interno della matrice");
+            int x=Convert.ToInt32(Console.ReadLine());
 
-           
+            if(NumeroInterno(M, x)==true)
+            {
+                Console.WriteLine("Appartiene");
+            }
+            else
+            {
+                Console.WriteLine("Non appartiene");
+            }
+
+
+            
+            
         }
+
     }
 
 
